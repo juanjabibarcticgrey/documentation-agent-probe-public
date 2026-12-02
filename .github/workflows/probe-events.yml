@@ -1,0 +1,12 @@
+# Records which events start a workflow in this repo (move-to-cloud T0-P2). Writes nothing.
+name: probe-events
+on:
+  push:
+  pull_request:
+jobs:
+  record:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          echo "event=${{ github.event_name }} actor=${{ github.actor }} ref=${{ github.ref }}"
+          echo "head commit: ${{ github.event.head_commit.message || github.event.pull_request.title }}"
